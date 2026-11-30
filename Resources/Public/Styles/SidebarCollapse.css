@@ -11,10 +11,21 @@
  * Part 2: content module (Neos.Neos.Ui, hashed CSS module class names).
  */
 
+/*
+ * A column, as Neos 9.2.1+ makes the open panel: the module list grows and
+ * pushes the user menu (.neos-menu-bottom-wrapper, sticky since 9.2.1) to the
+ * bottom. Older versions place that menu absolutely, so the column changes
+ * nothing there.
+ */
 body.upassist-sidebarcollapse-rail:not(.neos-menu-panel-open) .neos-menu-panel {
-    display: block;
+    display: flex;
+    flex-direction: column;
     left: 0;
     width: var(--menuButtonWidth, 54px);
+}
+
+body.upassist-sidebarcollapse-rail:not(.neos-menu-panel-open) .neos-menu-panel > .neos-menu-wrapper {
+    flex-grow: 1;
 }
 
 /* Labels: the icon keeps its own font size, the text collapses to nothing. */
